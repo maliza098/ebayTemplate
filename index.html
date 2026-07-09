@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison/Form — Modern Interior Furniture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  /* ---------- Tokens ---------- */
+  :root{
+    --black:#1D1D1F;
+    --blue:#007AFF;
+    --bg-alt:#F5F5F7;
+    --white:#FFFFFF;
+    --gray:#A2AAAD;
+    --border: rgba(29,29,31,0.08);
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --radius-sm: 8px;
+    --max: 1240px;
+    --display: 'Fraunces', serif;
+    --body: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;
+  }
+  body{
+    margin:0;
+    font-family:var(--body);
+    color:var(--black);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{margin:0; padding:0; list-style:none;}
+  h1,h2,h3,h4{font-family:var(--display); margin:0; font-weight:500;}
+  p{margin:0;}
+  section{scroll-margin-top:88px;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 40px;}
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--blue);
+    font-weight:600;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--black);
+    color:var(--white);
+    padding:14px 28px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.02em;
+    border:none;
+    cursor:pointer;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .btn:hover{background:var(--blue); transform:translateY(-1px);}
+  .btn-outline{
+    background:transparent;
+    color:var(--black);
+    border:1px solid var(--border);
+  }
+  .btn-outline:hover{background:var(--black); color:var(--white);}
+
+  :focus-visible{outline:2px solid var(--blue); outline-offset:3px;}
+
+  /* ---------- Nav ---------- */
+  .site-nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:var(--white);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 40px;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    height:76px;
+  }
+  .nav-left{display:flex; gap:32px; font-size:14px; font-weight:500;}
+  .nav-left a{position:relative; padding:6px 0; color:var(--black); transition:color .2s;}
+  .nav-left a:hover{color:var(--blue);}
+  .nav-left a::after{
+    content:"";
+    position:absolute; left:0; bottom:0;
+    width:0; height:2px; background:var(--blue);
+    transition:width .25s ease;
+  }
+  .nav-left a:hover::after{width:100%;}
+
+  .contact-link{
+    position:relative;
+    padding:6px 0;
+    font-size:14px;
+    font-weight:500;
+    color:var(--black);
+    transition:color .2s;
+}
+
+.contact-link:hover{
+    color:var(--blue);
+}
+
+.contact-link::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:0;
+    height:2px;
+    background:var(--blue);
+    transition:width .25s ease;
+}
+
+.contact-link:hover::after{
+    width:100%;
+}
+
+  .logo{
+    font-family:var(--display);
+    font-size:22px;
+    letter-spacing:.01em;
+    font-weight:600;
+    text-align:center;
+    white-space:nowrap;
+  }
+  .logo span{color:var(--blue);}
+  .nav-right{display:flex; gap:20px; justify-content:flex-end;}
+  .icon-btn{
+    width:38px; height:38px;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:50%;
+    transition:background .2s;
+  }
+  .icon-btn:hover{background:var(--bg-alt);}
+  .icon-btn svg{width:19px; height:19px; stroke:var(--black); fill:none; stroke-width:1.6;}
+  .heart-icon{stroke-width:2 !important; stroke-linecap:round; stroke-linejoin:round;}
+
+  
+
+  /* mobile nav toggle (checkbox hack, css-only) */
+  .nav-toggle{display:none;}
+  .burger{display:none;}
+
+  /* ---------- Section shells ---------- */
+  .sect{padding:96px 0;}
+  .sect-alt{background:var(--bg-alt);}
+  .sect-white{background:var(--white);}
+  .head-block{max-width:640px; margin-bottom:56px;}
+  .head-block h2{font-size:36px; line-height:1.15; margin-top:12px;}
+  .head-block p{color:var(--gray); margin-top:14px; font-size:16px;}
+
+  /* ---------- Banner ---------- */
+  /* Desktop */
+.banner{
+    position:relative;
+    width:100%;
+    aspect-ratio:16 / 9;
+    max-height:100vh;
+    overflow:hidden;
+}
+.banner-img{
+    position:absolute;
+    inset:0;
+}
+
+.banner-slide{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    opacity:0;
+    animation:bannerSlide 25s infinite;
+}
+
+/* Delay each image */
+.s1{animation-delay:0s;}
+.s2{animation-delay:5s;}
+.s3{animation-delay:10s;}
+.s4{animation-delay:15s;}
+.s5{animation-delay:20s;}
+
+@keyframes bannerSlide{
+    0%{
+        opacity:0;
+    }
+    4%{
+        opacity:1;
+    }
+    20%{
+        opacity:1;
+    }
+    24%{
+        opacity:0;
+    }
+    100%{
+        opacity:0;
+    }
+}
+
+/* .banner-slide{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+} */
+
+.nav-contact{
+    display:none;
+}
+  /* Large tablet */
+@media (max-width:1200px){
+
+    .banner-img{
+        width:100%;
+        height:100%;
+    }
+
+    .banner-slide{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        object-position:center;
+    }
+}
+
+  /* Tablet */
+@media (max-width:900px){
+
+    .banner-slide{
+        object-fit:cover;
+        object-position:center top;
+    }
+}
+
+  /* Mobile */
+@media (max-width:680px){
+
+    .banner-img{
+        width:100%;
+        height:100%;
+    }
+
+.banner-slide{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+}
+}
+  /* Small phones */
+@media (max-width:480px){
+
+.banner-slide{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+}
+}
+
+  .banner-scrim{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(29, 50, 89, 0.45) 0%, rgba(29,29,31,0.05) 30%, rgba(116, 116, 242, 0.05) 60%, rgba(25, 49, 80, 0.55) 100%);
+  }
+  .banner-word{
+    position:absolute;
+    z-index:2;
+    color:var(--white);
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(48px, 9vw, 128px);
+    line-height:.95;
+    letter-spacing:-.01em;
+    margin:0;
+  }
+  .banner-word-top{top:44px; left:40px;}
+  .banner-word-bottom{bottom:36px; right:40px;}
+
+  .banner-mid{
+    position:absolute;
+    z-index:2;
+    top:50%;
+    left:40px;
+    transform:translateY(-50%);
+    max-width:300px;
+  }
+  .banner-mid p{
+    color:var(--white);
+    opacity:.9;
+    font-size:14px;
+    margin-top:14px;
+    line-height:1.6;
+  }
+  .banner-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:22px;
+    color:var(--white);
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.02em;
+    border-bottom:1px solid rgba(255,255,255,0.4);
+    padding-bottom:6px;
+    transition:border-color .2s, gap .2s;
+  }
+  .banner-link svg{width:15px; height:15px; stroke:var(--white); fill:none; stroke-width:1.8;}
+  .banner-link:hover{border-color:var(--white); gap:12px;}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .banner{height:auto; min-height:680px;}
+    .banner-word{font-size:clamp(36px, 12vw, 72px);}
+    .banner-word-top{top:28px; left:24px;}
+    .banner-word-bottom{bottom:24px; right:24px;}
+    .banner-mid{display:none;}
+  }
+
+  @media (max-width: 680px){
+    /* Banner should scale down on small screens */
+    .banner-img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+    }
+    .banner-scrim{inset:0;}
+    .banner-word-top{top:20px; left:20px;}
+    .banner-word-bottom{bottom:18px; right:20px;}
+    .banner-mid{left:20px; top:auto; bottom:94px; transform:none; max-width:260px;}
+    .banner-mid p{font-size:13px;}
+
+
+  }
+
+    @media (max-width: 420px){
+    /* Banner should scale down on small screens */
+
+    .banner-img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+    }
+    .banner-scrim{inset:0;}
+  .banner-word{
+        font-size:26px;
+    }
+
+    .banner-word-top{
+        top:16px;
+        left:16px;
+    }
+
+    .banner-word-bottom{
+        bottom:16px;
+        right:16px;
+    }
+
+    .banner-mid{left:20px; top:auto; bottom:94px; transform:none; max-width:260px;}
+    .banner-mid p{font-size:13px;}
+
+
+  }
+
+
+  /* ---------- Hero / About ---------- */
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:center;
+  }
+  .collage{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto auto;
+    gap:16px;
+  }
+  .collage .c-main{
+    grid-column:1 / 3;
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    aspect-ratio:16/9;
+  }
+  .collage .c-main img{width:100%; height:100%; object-fit:cover;}
+  .collage .c-top{
+    border-radius:var(--radius-md);
+    overflow:hidden;
+    aspect-ratio:4/3;
+  }
+  .collage .c-top img{width:100%; height:100%; object-fit:cover;}
+  .collage .c-bottom{
+    position:relative;
+    border-radius:var(--radius-md);
+    overflow:hidden;
+    aspect-ratio:4/3;
+    box-shadow:0 20px 40px -12px rgba(29,29,31,0.25);
+    /* border:6px solid var(--white); */
+  }
+  .collage .c-bottom img{width:100%; height:100%; object-fit:cover;}
+
+  .hero-copy .eyebrow{display:block; margin-bottom:14px;}
+  .hero-copy h1{font-size:44px; line-height:1.15; font-weight:500;}
+  .hero-copy .lead{margin-top:20px; color:var(--gray); font-size:16px; max-width:460px;}
+  .feature-list{
+    margin-top:32px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px 28px;
+  }
+  .feature-list li{
+    display:flex; gap:10px; align-items:flex-start;
+    font-size:14px; color:var(--black);
+  }
+  .feature-list li svg{
+    flex:none; width:16px; height:16px; margin-top:3px;
+    stroke:var(--blue); fill:none; stroke-width:2;
+  }
+  .hero-copy .btn{margin-top:36px;}
+
+  /* ---------- About mini stats ---------- */
+  .stats-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+    text-align:center;
+  }
+  .stat h3{font-size:38px; color:var(--blue);}
+  .stat p{color:var(--gray); font-size:14px; margin-top:8px;}
+  .stats-row{border-top:1px solid var(--border); padding-top:56px;}
+
+  /* ---------- Product Detail ---------- */
+  .product-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:flex-start;
+  }
+  .gallery input[type="radio"]{display:none;}
+  .main-frame{
+    position:relative;
+    background:var(--white);
+    border-radius:var(--radius-lg);
+    aspect-ratio:4/3;
+    max-height:560px;
+    overflow:hidden;
+  }
+  .slide{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity .35s ease;
+  }
+  #g1:checked ~ .main-frame .s1,
+  #g2:checked ~ .main-frame .s2,
+  #g3:checked ~ .main-frame .s3,
+  #g4:checked ~ .main-frame .s4,
+  #g5:checked ~ .main-frame .s5,
+  #g6:checked ~ .main-frame .s6,
+  #g7:checked ~ .main-frame .s7,
+  #g8:checked ~ .main-frame .s8,
+  #g9:checked ~ .main-frame .s9,
+  #g10:checked ~ .main-frame .s10{opacity:1;}
+
+  .thumbs-row{
+    margin-top:16px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .thumbs{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scroll-behavior:smooth;
+    padding-bottom:6px;
+    scrollbar-width:thin;
+    max-width:calc(104px * 5 + 14px * 4);
+  }
+  .thumb{
+    flex:none;
+    scroll-snap-align:start;
+    scroll-margin-left:0;
+    width:104px; height:78px;
+    border-radius:var(--radius-sm);
+    overflow:hidden;
+    border:2px solid transparent;
+    cursor:pointer;
+    background:var(--white);
+    transition:border-color .2s;
+  }
+  .thumb img{width:100%; height:100%; object-fit:cover;}
+  #g1:checked ~ .thumbs-row .thumbs .t1,
+  #g2:checked ~ .thumbs-row .thumbs .t2,
+  #g3:checked ~ .thumbs-row .thumbs .t3,
+  #g4:checked ~ .thumbs-row .thumbs .t4,
+  #g5:checked ~ .thumbs-row .thumbs .t5,
+  #g6:checked ~ .thumbs-row .thumbs .t6,
+  #g7:checked ~ .thumbs-row .thumbs .t7,
+  #g8:checked ~ .thumbs-row .thumbs .t8,
+  #g9:checked ~ .thumbs-row .thumbs .t9,
+  #g10:checked ~ .thumbs-row .thumbs .t10{border-color:var(--blue);}
+  .thumb-arrow{
+    flex:none;
+    width:38px; height:38px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    transition:background .2s, border-color .2s;
+  }
+  .thumb-arrow svg{width:15px; height:15px; stroke:var(--black); fill:none; stroke-width:1.8;}
+  .thumb-arrow:hover{background:var(--black); border-color:var(--black);}
+  .thumb-arrow:hover svg{stroke:var(--white);}
+
+  .product-info h1{font-size:34px;}
+  .price-row{
+    display:flex; align-items:center; gap:16px;
+    margin-top:14px;
+  }
+  .price{font-size:22px; font-weight:600;}
+  .stars{color:#F5A623; font-size:14px; letter-spacing:1px;}
+  .reviews{color:var(--gray); font-size:13px;}
+  details summary{list-style:none;}
+  details summary::-webkit-details-marker{display:none;}
+  .product-info .desc{margin-top:22px; color:var(--gray); font-size:15px;}
+
+  .product-info .desc{
+    margin-top:22px;
+    color:var(--gray);
+    font-size:15px;
+}
+
+  .inline-more{
+    display:flex;
+    flex-direction:column;
+    margin-top:10px;
+}
+
+.inline-more summary{
+    order:2;                  /* Put button below */
+    align-self:flex-start;    /* Keep it left aligned */
+    list-style:none;
+    cursor:pointer;
+    color:var(--blue);
+    font-weight:600;
+}
+
+.inline-more summary::-webkit-details-marker{
+    display:none;
+}
+
+.inline-more .panel{
+    order:1;                  /* Paragraph above button */
+    margin:0 0 10px;
+    color:var(--gray);
+    font-size:15px;
+    line-height:1.6;
+}
+
+.less-text{
+    display:none;
+}
+
+.inline-more[open] .more-text{
+    display:none;
+}
+
+.inline-more[open] .less-text{
+    display:inline;
+}
+
+  .wishlist-row{
+    margin-top:26px;
+    display:flex; align-items:center; gap:8px;
+    font-size:14px; font-weight:500;
+    padding-bottom:26px;
+    border-bottom:1px solid var(--border);
+  }
+  .wishlist-row svg{width:18px; height:18px; stroke:var(--black); fill:none; stroke-width:1.6;}
+
+  .accordion{border-bottom:1px solid var(--border);}
+  .accordion summary{
+    list-style:none;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 0;
+    cursor:pointer;
+    font-weight:500;
+    font-size:15px;
+  }
+  .accordion summary::-webkit-details-marker{display:none;}
+  .accordion summary::after{
+    content:"+";
+    font-size:20px; color:var(--gray); font-weight:400;
+    transition:transform .25s ease;
+  }
+  .accordion[open] summary::after{content:"–";}
+  .accordion .panel{padding:0 0 22px; color:var(--gray); font-size:14px;}
+
+  /* ---------- Product Description / Designer ---------- */
+  .desc-wrap{max-width:760px; margin:0 auto 72px; text-align:center;}
+  .desc-wrap h2{font-size:30px;}
+  .desc-wrap p{margin-top:20px; color:var(--gray); font-size:16px;}
+
+  .designer-card{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:36px;
+    align-items:center;
+    background:var(--bg-alt);
+    border-radius:var(--radius-lg);
+    padding:36px;
+    max-width:820px;
+    margin:0 auto 40px;
+  }
+  .designer-card img{border-radius:var(--radius-md); aspect-ratio:4/3; object-fit:cover;}
+  .designer-card h3{font-size:20px;}
+  .designer-card p{color:var(--gray); font-size:14px; margin-top:12px;}
+  .designer-card details{margin-top:16px;}
+  .designer-card summary{
+    display:inline-block; list-style:none; cursor:pointer;
+    font-size:13px; font-weight:600;
+    border:1px solid var(--border); border-radius:999px;
+    padding:8px 18px;
+  }
+  .designer-card summary::-webkit-details-marker{display:none;}
+  .designer-card details[open] summary{background:var(--black); color:var(--white); border-color:var(--black);}
+  .designer-card .more-txt{margin-top:14px; font-size:13px; color:var(--gray);}
+
+  .designer-more{
+    display:flex;
+    flex-direction:column;
+}
+
+.designer-more summary{
+    order:2;                 /* Button goes below */
+    display:inline-block;
+    align-self:center; 
+    list-style:none;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:600;
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:8px 18px;
+    transition:.25s;
+}
+
+.designer-more summary::-webkit-details-marker{
+    display:none;
+}
+
+.designer-more .more-txt{
+    order:1;                 /* Paragraph goes above */
+    margin:0 0 16px;
+    color:var(--gray);
+    font-size:13px;
+}
+
+.designer-more[open] summary{
+    background:var(--black);
+    color:var(--white);
+    border-color:var(--black);
+}
+
+.show-less{
+    display:none;
+}
+
+.designer-more[open] .show-more{
+    display:none;
+}
+
+.designer-more[open] .show-less{
+    display:inline;
+}
+
+  .details-strip{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    max-width:820px;
+    margin:0 auto;
+    text-align:center;
+    gap:24px;
+  }
+  .details-strip .d-item h4{font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--gray); font-weight:600;}
+  .details-strip .d-item p{margin-top:8px; font-size:15px;}
+
+  /* ================= MORE FROM THE COLLECTION ================= */
+  .coll-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:24px;
+    margin-bottom:6px;
+  }
+  .coll-head .head-block{
+    margin-bottom:0;
+  }
+
+  /* keep arrow button (coll-arrow-btn) aligned with header text */
+  .coll-controls{
+    flex:none;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:10px;
+  }
+
+  /* default: right aligned controls */
+  .coll-controls{margin-left:auto;}
+  .coll-arrow-btn{margin-top:20px;}
+
+  /* place “See More” under the cards on the right side */
+  .coll-view-all-row{margin-bottom:18px;}
+  .coll-view-all-row{justify-content:flex-end;}
+
+  /* keep arrow below (separate row) */
+  .coll-arrow-row{margin-top:12px;}
+
+  .coll-toggle-input{display:none;}
+  .coll-arrow-btn{
+    display:none;
+    flex:none;
+    width:44px; height:44px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:var(--white);
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:background .2s, border-color .2s;
+  }
+  .coll-arrow-btn svg{width:16px; height:16px; stroke:var(--black); fill:none; stroke-width:1.8;}
+  .coll-arrow-btn:hover{background:var(--black); border-color:var(--black);}
+  .coll-arrow-btn:hover svg{stroke:var(--white);}
+  .coll-view-all{
+    display:inline-block;
+    padding:0;
+    border:none;
+    border-radius:0;
+    background:transparent;
+    font-size:14px;
+    font-weight:600;
+    color:var(--black);
+    text-decoration:none;
+    transition:color .2s ease;
+    position:relative;
+  }
+  .coll-view-all::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-3px;
+    width:0;
+    height:2px;
+    background:var(--blue);
+    transition:width .2s ease;
+  }
+  .coll-view-all:hover{
+    color:var(--blue);
+  }
+  .coll-view-all:hover::after{
+    width:100%;
+  }
+  .collection-grid{
+    display:grid;
+    grid-template-columns:1.45fr 0.9fr 1.45fr 0.9fr;
+    gap:20px;
+  }
+  .collection-stack{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  .collection-card{
+    position:relative;
+    overflow:hidden;
+    border-radius:22px;
+    background:#eee;
+  }
+  .collection-card.large{
+    height:520px;
+  }
+  .collection-card.small{
+    height:250px;
+  }
+  .collection-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .45s ease;
+  }
+  .collection-card:hover img{
+    transform:scale(1.06);
+  }
+  .collection-overlay{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    padding:24px;
+    background:linear-gradient(
+        to top,
+        rgba(0,0,0,.75),
+        rgba(0,0,0,.25),
+        transparent
+    );
+  }
+  .collection-overlay h3{
+    color:#fff;
+    font-size:22px;
+    margin-bottom:4px;
+  }
+  .collection-card.small .collection-overlay h3{
+    font-size:18px;
+  }
+  .collection-overlay p{
+    color:rgba(255,255,255,.8);
+    font-size:14px;
+  }
+  
+  /* ---------- Tablet ---------- */
+  @media (max-width:1000px){
+    .collection-grid{
+        grid-template-columns:1fr 1fr;
+    }
+    .collection-card.large{
+        height:420px;
+    }
+    .collection-card.small{
+        height:200px;
+    }
+  }
+  
+  /* ---------- Mobile ---------- */
+  @media (max-width:700px){
+    .coll-head{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+    .collection-grid{
+        grid-template-columns:1fr;
+    }
+    .collection-stack{
+        gap:16px;
+    }
+    .collection-card.large{
+        height:320px;
+    }
+    .collection-card.small{
+        height:180px;
+    }
+    .collection-overlay{
+        padding:18px;
+    }
+    .collection-overlay h3{
+        font-size:18px;
+    }
+
+    /* show only the first big card + its stacked pair (3 images total) */
+    .coll-arrow-btn{display:flex;}
+    .collection-grid > *:nth-child(n+3){display:none;}
+
+    /* tapping the arrow swaps to the second big card + its stacked pair */
+    #coll-toggle:checked ~ .collection-grid > *:nth-child(-n+2){display:none;}
+    #coll-toggle:checked ~ .collection-grid > *:nth-child(3){display:block;}
+    #coll-toggle:checked ~ .collection-grid > *:nth-child(4){display:flex;}
+  }
+
+  /* ---------- Reference strip ---------- */
+  .ref-head{
+    display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:40px;
+  }
+  .ref-head h2{font-size:34px; max-width:460px;}
+  .ref-arrows{display:flex; gap:10px;}
+  .ref-arrows a{
+    width:44px; height:44px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--border);
+    transition:background .2s, border-color .2s;
+  }
+  .ref-arrows a:hover{background:var(--black); border-color:var(--black);}
+  .ref-arrows a:hover svg{stroke:var(--white);}
+  .ref-arrows svg{width:16px; height:16px; stroke:var(--black); fill:none; stroke-width:1.8;}
+
+  .ref-scroll{
+    display:flex;
+    gap:40px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding-bottom:10px;
+  }
+  
+  /* Updated Reference Cards for fluid scaling */
+  .ref-card{
+      flex: 0 0 25vw; /* Fluid width based on viewport */
+      scroll-snap-align:start;
+      scroll-margin-left:40px;
+  }
+  .ref-card .r-img {
+      width: 100%;
+      aspect-ratio: 1 / 1; /* Keeps Portrait 3:4 ratio */
+      overflow: hidden;
+      border-radius: var(--radius-md);
+  }
+  .ref-card .r-img img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .4s ease;
+  }
+
+  .ref-card:hover .r-img img{
+      transform:scale(1.04);
+  }
+  .ref-card .r-tag{color:var(--blue); font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin-top:16px; display:block;}
+  .ref-card .r-title{font-size:17px; margin-top:6px; font-weight:500;}
+
+  /* Responsive adjustments for cards */
+  @media (max-width: 1100px){
+    .ref-card{flex: 0 0 30vw;}
+  }
+
+  @media (max-width: 900px){
+    .ref-scroll{gap:24px;}
+    .ref-card{flex: 0 0 35vw; scroll-margin-left:24px;}
+  }
+
+  @media (max-width: 680px){
+    .ref-scroll{gap:16px;}
+    .ref-card{flex: 0 0 60vw; scroll-margin-left:16px;} /* Larger on mobile for usability */
+    .ref-card .r-title{font-size:15px;}
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1.15fr 1fr;
+    gap:56px;
+    align-items:stretch;
+  }
+  .contact-img{border-radius:var(--radius-lg); overflow:hidden; aspect-ratio:4/3;}
+  .contact-img img{width:100%; height:100%; object-fit:cover;}
+  .contact-cols{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:36px;
+    align-content:center;
+  }
+  .contact-col h4{font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--blue); font-weight:600;}
+  .contact-col p, .contact-col a{margin-top:10px; font-size:15px; display:block; color:var(--black);}
+  .contact-col a:hover{color:var(--blue);}
+  .social-row{display:flex; gap:14px; margin-top:14px;}
+  .social-row a{
+    width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .social-row a:hover{background:var(--black); border-color:var(--black);}
+  .social-row a:hover svg{stroke:var(--white);}
+  .social-row svg{width:16px; height:16px; stroke:var(--black); fill:none; stroke-width:1.6;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--black); color:var(--white); padding:72px 0 28px;}
+  .foot-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:56px;
+    border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  .foot-brand .logo{color:var(--white); text-align:left;}
+  .foot-brand p{color:var(--gray); font-size:14px; margin-top:14px; max-width:260px;}
+  .foot-col h5{font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--gray); font-weight:600; margin-bottom:16px;}
+  .foot-col a{display:block; font-size:14px; color:var(--white); padding:6px 0; opacity:.9;}
+  .foot-col a:hover{color:var(--blue); opacity:1;}
+  .foot-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:24px;
+    font-size:13px; color:var(--gray);
+  }
+  .foot-bottom .social-row a{border-color:rgba(255,255,255,0.18);}
+  .foot-bottom .social-row svg{stroke:var(--white);}
+  .foot-bottom .social-row a:hover{background:var(--blue); border-color:var(--blue);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px){
+    .wrap{padding:0 24px;}
+    .nav-inner{padding:0 24px;}
+    .hero-grid, .product-grid, .contact-grid{grid-template-columns:1fr; gap:40px;}
+    .designer-card{grid-template-columns:1fr; text-align:center;}
+    .designer-card img{margin:0 auto; width:160px;}
+    .foot-grid{grid-template-columns:1fr 1fr; gap:32px;}
+    .stats-row{grid-template-columns:1fr; gap:28px;}
+    .details-strip{grid-template-columns:1fr; gap:16px; text-align:left;}
+    .sect{padding:64px 0;}
+    .thumbs{max-width:calc(88px * 4 + 12px * 3); gap:12px;}
+    .thumb{width:88px; height:66px;}
+  }
+  
+
+  @media (max-width: 820px){
+    .nav-inner{
+      padding:0 24px;
+      display:flex;
+      align-items:center;
+    }
+
+    /* right side: burger (nav toggle) */
+    .nav-right{
+      display:flex;
+      gap:12px;
+      justify-content:flex-end;
+      flex:1;
+    }
+
+
+    .burger{
+      display:flex; align-items:center; justify-content:center;
+      width:38px; height:38px;
+      cursor:pointer;
+    }
+    .burger svg{width:20px; height:20px; stroke:var(--black); fill:none; stroke-width:1.8;}
+
+    /* hide desktop Contact Us; keep dropdown version */
+   .contact-link-desktop{
+    display:none;
+}
+
+.nav-contact{
+    display:block;
+}
+    /* menu links (dropdown) */
+    .nav-left{
+
+      position:fixed;
+      top:76px; left:0; right:0;
+      background:var(--white);
+      flex-direction:column;
+      gap:0;
+      max-height:0;
+      overflow:hidden;
+      border-bottom:1px solid var(--border);
+      transition:max-height .3s ease;
+    }
+    .nav-toggle:checked ~ .nav-inner .nav-left{max-height:220px;}
+    /* keep Contact Us at the bottom (end of dropdown) */
+    .nav-left .nav-contact{order:999;}
+    .nav-left a{padding:16px 24px; width:100%; border-bottom:1px solid var(--border);}
+    .nav-left a::after{display:none;}
+
+
+
+    /* right side: logo */
+    .logo{font-size:18px; margin-left:auto;}
+
+    .hero-copy h1{font-size:32px;}
+    .ref-head{flex-direction:column; align-items:flex-start; gap:20px;}
+    .coll-controls{margin-left:0;}
+    .coll-head{gap:16px;}
+    .foot-grid{grid-template-columns:1fr;}
+    .foot-bottom{flex-direction:column; gap:16px; align-items:flex-start;}
+    .collage{gap:10px;}
+    .thumbs{max-width:calc(72px * 3 + 10px * 2); gap:10px;}
+    .thumb{width:72px; height:54px;}
+    .thumbs-row{gap:8px;}
+    .thumb-arrow{width:34px; height:34px;}
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- ===================== NAV ===================== -->
+<header class="site-nav" id="top">
+  <input type="checkbox" id="nav-toggle" class="nav-toggle">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="#top">Home</a>
+      <a href="#about">About Us</a>
+      <a href="https://www.ebay.com/str/americanskidsteers">Shop</a>
+      <a href="https://signup.ebay.com/fpa/upgrade?ru=https%3A%2F%2Fwww.ebay.com%2Fcnt%2FintermediatedFAQ%3Frequested%3Damericanskidsteers" class="nav-contact">Contact Us</a>
+    </div>
+    <a href="#top" class="logo">TYPHON<span>/</span>MACHINERY</a>
+    <div class="nav-right">
+      <label for="nav-toggle" class="burger">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+      </label>
+
+       <a class="contact-link contact-link-desktop" href="#footer">Contact Us</a>
+    </div>
+
+  </div>
+</header>
+
+<!-- ===================== BANNER ===================== -->
+<section class="banner">
+  <div class="banner-img">
+  <img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/003.webp" class="banner-slide s1" alt="" >
+  <img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/b1.webp" class="banner-slide s2" alt="">
+  <img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/b2.webp" class="banner-slide s3" alt="">
+  <img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/b3.webp" class="banner-slide s4" alt="">
+  <img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/b4.webp" class="banner-slide s5" alt="">
+  </div>
+  <div class="banner-scrim">
+  </div>
+  <h2 class="banner-word banner-word-top">TYPHON</h2>
+
+  <h2 class="banner-word banner-word-bottom">MACHINERY</h2>
+</section>
+
+<!-- ===================== HERO / ABOUT ===================== -->
+<section class="sect sect-alt" id="about">
+  <div class="wrap hero-grid">
+    <div class="collage">
+      <div class="c-main">
+        <img src="https://i.ebayimg.com/images/g/WTIAAOSwl5JoXR-P/s-l1200.png" alt="logo">
+      </div>
+      <div class="c-top">
+        <img src="https://typhon.sg/wp-content/uploads/2024/07/TERROR-XVIII-mini-excavators-on-parade-1024x687.jpg" alt="img">
+      </div>
+      <div class="c-bottom">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnGLsvIXoBYMMpY-vMGAHy8JksjUe18F_pw0Cu6QTIMMEaAbmc_LITNG4&s=10" alt="ebay">
+      </div>
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow">About Us</span>
+      <h1>Powerful Solutions, Efficient Execution: Transforming the Future</h1>
+      <p class="lead">We are the leading manufacturer and supplier of construction equipment and a variety of attachments. Our vast inventory is filled with different construction equipment like mini excavators, compactor rollers, forklifts, wheel loaders, skid steer loaders, along with attachments and other parts. </p>
+      <ul class="feature-list">
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Commitment to Performance and Productivity</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Industry-Leading Quality and Innovation</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Exceptional Customer Partnership</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Driving a Sustainable Future</li>
+      </ul>
+      <a href="https://www.ebay.com/str/americanskidsteers?_tab=about" class="btn" target="_blank" rel="noopener noreferrer">
+          Explore
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT MINI STATS ===================== -->
+<section class="sect sect-white">
+  <div class="wrap">
+    <div class="stats-row">
+      <div class="stat">
+        <h3>2017</h3>
+        <p>The year we started designing</p>
+      </div>
+      <div class="stat">
+        <h3>58k+</h3>
+        <p>Customer support and purchases</p>
+      </div>
+      <div class="stat">
+        <h3>30 days</h3>
+        <p>With full warrenty for all products</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRODUCT DETAIL ===================== -->
+<section class="sect sect-alt" id="product">
+  <div class="wrap">
+    <div class="head-block">
+      <span class="eyebrow">Product Detail</span>
+      <h2> TYPHON STOMP X1300 25HP Kubota Diesel Mini Skid Steer Loader</h2>
+    </div>
+  </div>
+  <div class="wrap product-grid">
+
+    <div class="gallery">
+      <input type="radio" name="g" id="g1" checked>
+      <input type="radio" name="g" id="g2">
+      <input type="radio" name="g" id="g3">
+      <input type="radio" name="g" id="g4">
+      <input type="radio" name="g" id="g5">
+      <input type="radio" name="g" id="g6">
+      <input type="radio" name="g" id="g7">
+      <input type="radio" name="g" id="g8">
+      <input type="radio" name="g" id="g9">
+      <input type="radio" name="g" id="g10">
+
+      <div class="main-frame">
+        <img class="slide s1" src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/1.webp" alt="Bento lounge chair, front angle">
+        <img class="slide s2" src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/2.webp" alt="Bento lounge chair, side angle">
+        <img class="slide s3" src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/3.webp" alt="Bento lounge chair, close detail">
+        <img class="slide s4" src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/4.webp" alt="Bento lounge chair, styled in a room">
+        <img class="slide s5" src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/5.webp" alt="Bento lounge chair, wide living room shot">
+        <img class="slide s6" src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/6.webp" alt="Bento lounge chair, next to floor lamp">
+        <img class="slide s7" src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/7.webp" alt="Bento lounge chair, material detail">
+        <img class="slide s8" src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/8.webp" alt="Bento lounge chair, studio shot">
+        <img class="slide s9" src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/9.webp" alt="Bento lounge chair, seat cushion detail">
+        <img class="slide s10" src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/10.webp" alt="Bento lounge chair, back angle">
+      </div>
+
+      <div class="thumbs-row">
+        <div class="thumbs">
+          <label for="g1" id="t1" class="thumb t1"><img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/1.webp" alt=""></label>
+          <label for="g2" id="t2" class="thumb t2"><img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/2.webp" alt=""></label>
+          <label for="g3" id="t3" class="thumb t3"><img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/3.webp" alt=""></label>
+          <label for="g4" id="t4" class="thumb t4"><img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/4.webp" alt=""></label>
+          <label for="g5" id="t5" class="thumb t5"><img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/5.webp" alt=""></label>
+          <label for="g6" id="t6" class="thumb t6"><img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/6.webp" alt=""></label>
+          <label for="g7" id="t7" class="thumb t7"><img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/7.webp" alt=""></label>
+          <label for="g8" id="t8" class="thumb t8"><img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/8.webp" alt=""></label>
+          <label for="g9" id="t9" class="thumb t9"><img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/9.webp" alt=""></label>
+          <label for="g10" id="t10" class="thumb t10"><img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/10.webp" alt=""></label>
+        </div>
+        <a href="#t10" class="thumb-arrow" aria-label="See more photos">
+          <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="product-info">
+      <h1>TYPHON STOMP X1300</h1>
+      <div class="price-row">
+        <span class="price">$840.00</span>
+        <span class="stars">★★★★★</span>
+        <span class="reviews">(42 reviews)</span>
+      </div>
+
+      <p class="desc">
+        Unleash the compact power of the TYPHON STOMP X1300 Mini Skid Steer Loader, a versatile and reliable solution for small construction projects. Engineered for easy maneuverability in confined spaces, this skid steer loader is designed to handle various tasks with efficiency. From digging and drilling to bull-dozing and landscaping, the TYPHON STOMP X1300 delivers exceptional performance in a compact economical package.
+      </p>
+
+      <details class="inline-more">
+    <summary>
+        <span class="more-text">More</span>
+        <span class="less-text">Less</span>
+    </summary>
+
+    <p class="panel">
+        Explore the powerful and efficient TYPHON STOMP X1300 compact skid steer loader with advanced hydraulic systems and high-end Kubota D1105 engine for optimized performance.
+    </p>
+  </details>
+
+      <div class="wishlist-row">
+        <svg viewBox="0 0 24 24" class="heart-icon"><path d="M12 7.4C10.4 4.6 6.8 3.7 4.4 6 2.1 8.1 1.9 11.7 4.3 14.2L12 21.3l7.7-7.1c2.4-2.5 2.2-6.1-.1-8.2-2.4-2.3-6-1.4-7.6 1.4z"/></svg>
+        <a href="#">Add to wishlist</a>
+      </div>
+
+      <details class="accordion">
+        <summary>Versatile Applications</summary>
+        <div class="panel">Perfect for drilling, digging, grabbing, bull-dozing, ditch-cleaning, small excavations, rock-breaking, landscaping, and construction purposes.</div>
+      </details>
+      <details class="accordion">
+        <summary>Design for Small Projects</summary>
+        <div class="panel">
+          <ul>
+          <li>Specially engineered for small construction projects, ensuring easy manoeuvrability.</li>
+          
+          <li>Ideal for farms, gardens, public spaces, parks, orchards, and more.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRODUCT DESCRIPTION ===================== -->
+<section class="sect sect-white">
+  <div class="wrap">
+    <div class="desc-wrap">
+      <span class="eyebrow">Product Description</span>
+      <h2>TYPHON STOMP X1300 25HP</h2>
+      <p>The TYPHON STOMP X1300 is a compact mini loader designed with ingenuity and powerful functionality, featuring a body width of only 900mm for agility in narrow spaces. Its boom features a Vertical Lift design, with high pin height 2352mm, enabling loading onto high-sided trucks.</p>
+    </div>
+
+    <div class="designer-card">
+      <img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/1.webp" alt="Studio Nord design team portrait">
+      <div>
+        <span class="eyebrow">Designer</span>
+        <h3 style="margin-top:8px;">Studio Nord</h3>
+        <p>Elin Berg, Oskar Lind and Maja Ström met while studying furniture design in Stockholm. Their holistic approach favours restraint over ornament, and the Bento chair remains a highlight of the studio's catalogue.</p>
+        <details class="designer-more">
+    <summary>
+        <span class="show-more">More Info</span>
+        <span class="show-less">Show Less</span>
+    </summary>
+
+    <p class="more-txt">
+        Studio Nord works across seating, lighting and small-space storage, with a focus on pieces that disassemble for easy delivery and repair.
+    </p>
+</details>
+      </div>
+    </div>
+
+    <div class="details-strip">
+      <div class="d-item">
+        <h4>Dimensions</h4>
+        <p>94.5 × 80 × 74 cm</p>
+      </div>
+      <div class="d-item">
+        <h4>Materials</h4>
+        <p>Lacquered ash frame, wool-blend cushion</p>
+      </div>
+      <div class="d-item">
+        <h4>Colour</h4>
+        <p>Charcoal</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MORE FROM THE COLLECTION ===================== -->
+<section class="sect sect-alt">
+    <div class="wrap">
+        <input type="checkbox" id="coll-toggle" class="coll-toggle-input">
+        <div class="coll-head">
+            <div class="head-block">
+                <span class="eyebrow">More From The Collection</span>
+                <h2>Suggestions</h2>
+            </div>
+        </div>
+        <div class="coll-controls coll-view-all-row">
+            <a href="https://www.ebay.com/str/americanskidsteers" class="coll-view-all">See More</a>
+        </div>
+        <div class="collection-grid">
+            <!-- Large Card -->
+            <!-- Large Card -->
+            <div class="collection-card large">
+                <img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/2.webp" alt="">
+                <div class="collection-overlay">
+                    <h3>Wood Chair</h3>
+                    <p>Studio Nord</p>
+                </div>
+            </div>
+            <!-- Two Small Cards -->
+            <div class="collection-stack">
+                <div class="collection-card small">
+                    <img src="https://i.ebayimg.com/images/g/MOwAAeSw93Np6Za3/s-l300.webp" alt="">
+                    <div class="collection-overlay">
+                        <h3>Sideboard</h3>
+                        <p>Studio Nord</p>
+                    </div>
+                </div>
+                <div class="collection-card small">
+                    <img src="https://i.ebayimg.com/images/g/QkQAAeSwdJBp6ZbC/s-l225.png" alt="">
+                    <div class="collection-overlay">
+                        <h3>Wall Clock</h3>
+                        <p>Studio Nord</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Large Card -->
+            <div class="collection-card large">
+                <img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/skidsteer/3.webp" alt="">
+                <div class="collection-overlay">
+                    <h3>Cube Lamp</h3>
+                    <p>Studio Nord</p>
+                </div>
+            </div>
+            <!-- Two Small Cards -->
+            <div class="collection-stack">
+                <div class="collection-card small">
+                    <img src="https://i.ebayimg.com/images/g/BkAAAeSwnLZp6ZbL/s-l225.png" alt="">
+                    <div class="collection-overlay">
+                        <h3>Oak Shelf</h3>
+                        <p>Studio Nord</p>
+                    </div>
+                </div>
+                <div class="collection-card small">
+                    <img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/06.webp" alt="">
+                    <div class="collection-overlay">
+                        <h3>Reading Lamp</h3>
+                        <p>Studio Nord</p>
+                    </div>
+                </div>
+            </div>
+         </div>
+
+        
+
+        <div class="coll-controls coll-arrow-row">
+            <label for="coll-toggle" class="coll-arrow-btn" aria-label="Show more projects">
+                <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+            </label>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== REFERENCE / ATTACHMENTS ===================== -->
+<section class="sect sect-white">
+  <div class="wrap">
+    <div class="ref-head">
+      <h2>More Products</h2>
+      <a href="https://www.ebay.com/str/americanskidsteers" class="coll-view-all">View All</a>
+    </div>
+
+    <div class="ref-scroll">
+      <div class="ref-card" id="ref-1">
+        <div class="r-img"><img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/01.webp" alt="Reference image 01"></div>
+        <span class="r-tag">Home</span>
+        <h4 class="r-title">Living Room, Millennial Layout</h4>
+      </div>
+      <div class="ref-card" id="ref-2">
+        <div class="r-img"><img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/02.webp" alt="Reference image 02"></div>
+        <span class="r-tag">Cafe</span>
+        <h4 class="r-title">Container For Minimalist Cafe</h4>
+      </div>
+      <div class="ref-card" id="ref-3">
+        <div class="r-img"><img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/03.webp" alt="Reference image 03"></div>
+        <span class="r-tag">Office</span>
+        <h4 class="r-title">Reception, Soft Industrial</h4>
+      </div>
+      <div class="ref-card" id="ref-4">
+        <div class="r-img"><img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/04.webp" alt="Reference image 04"></div>
+        <span class="r-tag">Studio</span>
+        <h4 class="r-title">Loft Studio, Warm Minimal</h4>
+      </div>
+      <div class="ref-card" id="ref-5">
+        <div class="r-img"><img src="https://img.miniexcavator.org/ebay/Website-Team/Lyza/ebay2/05.webp" alt="Reference image 05"></div>
+        <span class="r-tag">Retail</span>
+        <h4 class="r-title">Concept Store, Amber Glow</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer id="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="logo">TYPHON<span>/</span>MACHINERY</a>
+        <p>Furniture and objects designed for considered, everyday living.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Our Company</h5>
+        <a href="https://www.ebay.com/str/americanskidsteers?_tab=about">About us</a>
+        <a href="https://www.ebay.com/str/americanskidsteers?_tab=feedback">Feedback</a>
+        
+      </div>
+      <div class="foot-col">
+        <h5>Products</h5>
+        <a href="https://www.ebay.com/str/americanskidsteers/Skid-Steer-Machinery/_i.html?store_cat=82163159013">Skid Steer</a>
+        <a href="https://www.ebay.com/str/americanskidsteers/Excavators/_i.html?store_cat=82652620013">Excavators</a>
+        <a href="https://www.ebay.com/str/americanskidsteers/Skid-Steer-Attachments/_i.html?store_cat=82163162013">Attachments</a>
+        <a href="https://www.ebay.com/str/americanskidsteers/Other/_i.html?store_cat=1">other</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="https://www.ebay.com/cnt/intermediatedFAQ?requested=americanskidsteers">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Typhon/Machinery. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
