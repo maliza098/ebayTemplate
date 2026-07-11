@@ -359,6 +359,14 @@
         .footer-links .foot-col {
           flex: 1;
         }
+        .spec-label {
+          font-size: 15px;
+          color: var(--black);
+        }
+        .spec-value {
+          font-size: 15px;
+          color: var(--black);
+        }
       }
 
       /* Mobile */
@@ -376,33 +384,57 @@
         }
 
         .spec-wrap {
-          margin: 40px auto 0;
-          padding: 0 12px;
+          padding: 0 8px;
           overflow-x: auto;
         }
 
         .spec-table {
-          min-width: 600px; /* prevents columns from becoming too narrow */
+          width: 100%;
+          min-width: 420px; /* was 600px */
         }
 
         .spec-table thead th {
-          font-size: 22px;
-          padding: 14px 10px;
+          font-size: 16px;
+          padding: 8px 6px;
+          line-height: 1.2;
         }
 
         .spec-cell {
-          padding: 12px 8px;
+          padding: 6px 4px;
         }
 
-        .spec-label,
+        .spec-label {
+          font-size: 13px;
+          line-height: 1.2;
+        }
         .spec-value {
           font-size: 13px;
-          line-height: 1.4;
+          color: var(--black);
         }
 
         .spec-rule {
-          width: 80%;
-          margin: 4px auto;
+          width: 70%;
+          margin: 2px auto;
+        }
+
+        .gallery {
+          width: 100%;
+          max-width: 100%;
+          min-width: 0;
+        }
+
+        .main-frame {
+          width: 100%;
+          max-width: 100%;
+          height: auto;
+          aspect-ratio: 4 / 3;
+          max-height: 280px; /* Adjust to your preferred height */
+        }
+
+        .slide {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
         }
       }
       /* Small phones */
@@ -414,26 +446,35 @@
           object-position: center;
         }
 
-        .spec-wrap {
-          padding: 0 8px;
+        .spec-table {
+          min-width: 340px;
         }
 
         .spec-table thead th {
-          font-size: 18px;
-          padding: 12px 8px;
+          font-size: 14px;
+          padding: 6px 4px;
         }
 
         .spec-cell {
-          padding: 10px 6px;
+          padding: 4px 3px;
         }
 
-        .spec-label,
+        .spec-label {
+          font-size: 11px;
+          line-height: 1.1;
+        }
+
         .spec-value {
-          font-size: 12px;
+          font-size: 11px;
+          color: var(--black);
         }
 
         .spec-rule {
-          width: 90%;
+          margin: 2px auto;
+        }
+
+        .main-frame {
+          max-height: 220px;
         }
       }
 
@@ -1206,10 +1247,10 @@
         text-align: center;
         padding: 20px;
       }
-      .spec-label {
+      /* .spec-label {
         font-size: 15px;
         color: var(--black);
-      }
+      } */
       .spec-rule {
         display: block;
         width: 70%;
@@ -1217,10 +1258,10 @@
         background: var(--black);
         margin: 5px auto;
       }
-      .spec-value {
+      /* .spec-value {
         font-size: 15px;
         color: var(--black);
-      }
+      } */
 
       @media (max-width: 700px) {
         .spec-table thead th {
